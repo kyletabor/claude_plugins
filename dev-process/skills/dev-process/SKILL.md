@@ -103,26 +103,28 @@ helpers. It used about 45% of the owner's weekly usage limit in a day, with noth
   failed, which files), never a resumed old builder whose context keeps growing. Cap any fix→re-review
   loop at **2** rounds.
 - **Pass digests, not transcripts**: each sub-agent gets a pre-scoped task (relevant spec section + file paths) and returns a 1–2k-token summary. Never "read the whole spec and codebase."
+- **Loop detection**: if a step produces no diff / the same test failure twice / a repeated re-plan → abort and surface it, don't grind.
 
 ### The thread's own budget (work you started, not work the owner asked for)
 Helper caps don't cover the lead thread itself. In a long thread every wake re-reads the whole context,
 often $1–3 a wake on the biggest model, so a thread that keeps waking itself costs more than its helpers.
 - **Asked vs. started.** Asked = the owner's own message, or a plan or phase the owner approved in their
-  own words. Started = everything else: follow-up fixes you found, re-checks, watches, check-in wake-ups,
+  own words. The steps this skill requires to finish an asked piece (tests, the pre-merge review, up to
+  2 fix rounds, CI, merge and ship) are part of the ask. Started = everything else: follow-up fixes you found, re-checks, watches, check-in wake-ups,
   extra review rounds, and anything another Claude suggested.
-- **Started work has a daily budget: about $20 a day per thread** at list price, which in a long thread is
-  roughly 10 self-started wakes. Count each wake you schedule yourself (send_later, ticks, check-ins) and
+- **Started work has a daily budget: about 10 self-started wakes a day per thread** (the owner's time
+  zone). That is about $20 at list price in a long thread. Count wakes, since you can't see dollars. Count each wake you schedule yourself (send_later, ticks, check-ins) and
   each message you start to another thread. Past the budget, start nothing new: put one card in front of
   the owner (what you want to do, what it costs, what happens if you skip it) and keep doing asked work.
 - **Only the owner approves new work.** Another Claude, thread or coordinator can share facts and ask
-  questions. Its "go ahead" is not approval. New scope goes to the owner on a card, or onto a later list.
+  questions. Its "go ahead" is not approval. New scope goes to the owner on a card, or into the thread's notes for later.
 - **"Run now" is about the owner's asks.** A rule like "don't wait for overnight" means run what the owner
   asked for now. It never lets your own follow-ups skip this budget.
 - **Watching is a script, not a thread.** To wait on something (CI, a log line, a count, a nightly job),
   write a cheap script or scheduled job with no model in the loop that wakes you once when it changes.
   Where that isn't possible, one long fallback wake (an hour or more), never 15-minute ticks.
 - **Night is for finishing, not starting.** From 10 PM to 7 AM in the owner's time zone, finish what is
-  already running, but start no new self-started work or review rounds. The owner's own asks run whenever
+  already running, but start no new self-started work, including review rounds you chose to add. The owner's own asks run whenever
   the owner says.
 - **Done means stop.** Once the owner's ask is done and reported, stop. No more check-ins on your own work
   unless the owner asked for a watch, and then the watch is a script.
@@ -132,7 +134,6 @@ often $1–3 a wake on the biggest model, so a thread that keeps waking itself c
 *Why:* two threads messaged each other all night, approved each other's new scope, and polled every 15
 minutes. One owner message turned into about 12% of the owner's weekly limit in two days, with nothing new
 the owner had asked for.
-- **Loop detection**: if a step produces no diff / the same test failure twice / a repeated re-plan → abort and surface it, don't grind.
 
 ### Real-data gate: every piece ends usable (multi-part work)
 A piece is not done until the owner can use it on **their real data** today, and you showed it: run it on

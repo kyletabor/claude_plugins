@@ -1,7 +1,7 @@
 {
   "name": "dev-process",
   "version": "2.7.0",
-  "description": "Structured development pipeline with spec-driven architecture, review gates and independent verification. Right-sizes each piece (Tier S/M/L), gives it a budget, hard-caps helper turns, and ends every piece with a real-data check.",
+  "description": "Structured development pipeline with spec-driven architecture, review gates and independent verification. Right-sizes each piece (Tier S/M/L), gives it a budget, hard-caps helper turns, budgets the thread's own self-started work, and ends every piece with a real-data check.",
   "author": {
     "name": "Kyle Tabor",
     "url": "https://github.com/kyletabor"
