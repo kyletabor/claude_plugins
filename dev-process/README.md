@@ -9,7 +9,7 @@ Dev Process is a spec-driven, gate-reviewed development pipeline that enforces r
 ## Components
 
 - **Skills:** `dev-process` -- six-phase pipeline (Spec, Review, Implement, Code Review, Test, Verdict)
-- **Agents:** `independent-verifier` -- read-only verification agent that checks features from the user's perspective using Playwright; structurally cannot edit code (hard cap 30 turns)
+- **Agents:** `independent-verifier` -- read-only verification agent that checks features from the user's perspective using headless Playwright (never a visible browser window); structurally cannot edit code (hard cap 30 turns)
 - **Capped helpers:** `piece-builder` (hard cap 50 turns) and `piece-reviewer` (read-only, 25 turns). Their `maxTurns` frontmatter makes Claude Code stop them, so builds can't run away. dev-process spawns helpers only as these types.
 - **Workflow:** `workflows/dev-process-pipeline.js` -- the default engine for a Tier-L piece (fixed fan-out, capped agents)
 - **Evals:** `evals/` + `scripts/eval-vs-baseline.sh` -- with-vs-without check of the skill on a pinned model
