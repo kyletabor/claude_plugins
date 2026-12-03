@@ -54,6 +54,12 @@ From the kyle-plugins marketplace -- already included if you have kyle-plugins i
 - The same budget applies on every model. Over budget means stop and report.
 - A Tier-L piece runs as the bounded workflow by default.
 
+## The thread's own budget (2.7.0)
+
+- Work the thread started itself (follow-ups, re-checks, watches, check-ins) gets about $20 a day per thread; past that, one card to the owner.
+- Only the owner approves new work; another Claude's "go ahead" doesn't count. "Run now" covers the owner's asks, not the thread's follow-ups.
+- Watches run as scripts with no model in the loop, not as repeated wake-ups. No new self-started work from 10 PM to 7 AM. Done means stop.
+
 ## Does the skill still help on a new model?
 
 Models improve, and an instruction that helped an older model can become dead weight. Rerun this on each new model release:
