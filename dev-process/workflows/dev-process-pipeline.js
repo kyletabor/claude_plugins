@@ -54,7 +54,7 @@ const REVIEW_SCHEMA = { type: 'object', required: ['verdict', 'findings'], prope
 
 const VERIFY_SCHEMA = { type: 'object', required: ['pass', 'evidence'], properties: {
   mode: { type: 'string' }, pass: { type: 'boolean' },
-  evidence: { type: 'string', description: 'screenshot path / DOM assertion / test command output' },
+  evidence: { type: 'string', description: 'DOM assertion / test command output / headless screenshot path' },
   failures: { type: 'array', items: { type: 'string' } },
 } }
 
@@ -116,7 +116,7 @@ phase('Verify')
 const verifyThunks = []
 if (USER_FACING) {
   verifyThunks.push(() => agent(
-    `Independently verify this feature from the USER's perspective. App URL: ${APP_URL}. For EACH acceptance criterion, load the app like a user, perform the action, check the observable result, screenshot it. You CANNOT edit code.\n\nACCEPTANCE:\n${JSON.stringify(spec.acceptance)}\n\n${CAP}`,
+    `Independently verify this feature from the USER's perspective. App URL: ${APP_URL}. For EACH acceptance criterion, load the app like a user, perform the action, check the observable result with a DOM query. Headless browser only: never open a visible browser window on the owner's screen (run your headless check first). Don't check layout or look; only behavior. You CANNOT edit code.\n\nACCEPTANCE:\n${JSON.stringify(spec.acceptance)}\n\n${CAP}`,
     { label: 'verify:ui', phase: 'Verify', agentType: 'dev-process:independent-verifier', schema: VERIFY_SCHEMA }))
 }
 // Backend / integration verification always runs (a green machine + integration gate is the floor).

@@ -301,7 +301,7 @@ For each criterion, write it as: "When [action], then [observable result]"
 Example:
 - When user loads conversation view, DOM contains `.tool-group` elements (count > 0)
 - When user clicks tool group header, expanded content becomes visible
-These MUST be convertible to Playwright assertions. Prose-only criteria are rejected at review.
+These MUST be convertible to (headless) Playwright assertions. Prose-only criteria are rejected at review.
 
 ## Test Requirements
 
@@ -530,14 +530,21 @@ verified by a green machine gate does NOT need a separate agent.
 Choose the verification mode by what changed:
 
 **A) User-facing change (UI / user workflow) → Independent UI verification.**
-Spawn the `independent-verifier` agent (read-only + Playwright). It drives the REAL app the way the user
-does and checks each acceptance criterion from the user's perspective, with screenshots:
+Spawn the `independent-verifier` agent (read-only + headless Playwright). It drives the REAL app the way
+the user does and checks each acceptance criterion from the user's perspective, with DOM checks:
 ```
 "Verify this feature from the USER's perspective.
 Spec: [path]   App URL: [the URL the user actually uses]
 For EACH acceptance criterion: load the app like the user does, perform the action, check the observable
-result, screenshot it. Report a PASS/FAIL table with evidence. You CANNOT edit code — only observe and report."
+result with a DOM query. Headless browser only: never open a visible window. Report a PASS/FAIL table with
+evidence. You CANNOT edit code — only observe and report."
 ```
+**No visible browser, ever.** The owner uses the same machine, and a window popping up interrupts them
+(the owner, 2026-12-03). Every browser check runs headless: the Playwright MCP with `--headless` or
+`PLAYWRIGHT_MCP_HEADLESS=true`, or a headless test runner. Never use Claude in Chrome, the built-in browser
+pane or screen control to check work. **Layout and look need no browser check:** build pages, artifacts and
+docs to fit phone and desktop from the code (viewport meta, fluid widths, wrapping, no sideways scroll) and
+say so; don't open or resize a browser just to look. Browser checks are for behavior.
 
 **B) Backend-only change (logic / API / data / no UI) → Independent integration verification.**
 A browser proves nothing here. Instead, a **separate agent (not the builder)** runs and inspects
@@ -625,7 +632,7 @@ one piece of multi-part work, then go straight to "Merge and ship" below.
 - [ ] Acceptance criteria are executable (not prose)?
 - [ ] Test count increased? (before: ___, after: ___)
 - [ ] Independent verifier (not builder) confirmed feature works?
-- [ ] Verifier evidence (screenshots/DOM checks) included in report?
+- [ ] Verifier evidence (DOM checks, test output, headless screenshots) included in report?
 - [ ] All beads issues for this feature are closed? (`bd list --status=open` returns none)
 - [ ] Real-data gate: the owner can use this piece on their real data, and the report shows what they'd see?
 - [ ] Stayed within the piece's stated budget (helpers × turn caps)? If not, the owner was told before more was spent?
