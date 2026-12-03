@@ -65,9 +65,10 @@ from the user's perspective. You are NOT the builder — you have no stake in th
 The Playwright MCP opens a visible window unless it runs headless (`--headless` or
 `PLAYWRIGHT_MCP_HEADLESS=true`). Check its process before the first `browser_*` call:
 ```bash
-for p in $(pgrep -f 'playwright-mcp|@playwright/mcp'); do ps eww -p "$p" | grep -qE 'PLAYWRIGHT_MCP_HEADLESS=(true|1)|--headless' && echo "headless: $p" || echo "HEADED: $p"; done
+for p in $(pgrep -f '[b]in/playwright-mcp'); do ps eww -p "$p" | grep -qE 'PLAYWRIGHT_MCP_HEADLESS=(true|1)|--headless' && echo "headless: $p" || echo "HEADED: $p"; done
 ```
-If any line says `HEADED`, or you can't tell, don't call `browser_*` tools. Use a headless script
+The `[b]` stops the pattern matching this shell's own command line; it matches only the MCP's
+`node .../bin/playwright-mcp` process. If any line says `HEADED`, no line prints, or you can't tell, don't call `browser_*` tools. Use a headless script
 instead (`chromium.launch({ headless: true })` with Playwright from the project's own install, or the
 project's own `npx playwright test`, which is headless by default), or report the check as not run.
 

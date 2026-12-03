@@ -540,7 +540,7 @@ result with a DOM query. Headless browser only: never open a visible window. Rep
 evidence. You CANNOT edit code — only observe and report."
 ```
 **No visible browser, ever.** The owner uses the same machine, and a window popping up interrupts them
-(Kyle, 2026-12-03). Every browser check runs headless: the Playwright MCP with `--headless` or
+(the owner, 2026-12-03). Every browser check runs headless: the Playwright MCP with `--headless` or
 `PLAYWRIGHT_MCP_HEADLESS=true`, or a headless test runner. Never use Claude in Chrome, the built-in browser
 pane or screen control to check work. **Layout and look need no browser check:** build pages, artifacts and
 docs to fit phone and desktop from the code (viewport meta, fluid widths, wrapping, no sideways scroll) and
